@@ -1,36 +1,34 @@
 import React from "react";
-import {
-	Box,
-	Typography,
-	IconButton,
-	Stack,
-	Divider,
-	Tooltip,
-	Accordion,
-	AccordionDetails,
-	AccordionSummary,
-} from "@mui/material";
+import { Box, Divider, IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import { ExpandMore } from "@mui/icons-material";
+import { Document, Page, pdfjs } from "react-pdf";
+
+pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.js`;
+
+const url = "/CallumMackenzieResume.pdf";
+const fileNameHint = "CallumMackenzieResume.pdf";
 
 export const ResumeCard = ({
 	resumeCardRef,
 }: {
 	resumeCardRef: React.RefObject<HTMLDivElement>
 }) => {
-	const url = "/CallumMackenzieResume.pdf";
-	const fileNameHint = "CallumMackenzieResume.pdf";
-	const height = 720;
+	const previewRef = React.useRef<HTMLDivElement>(null);
+	const [previewWidth, setPreviewWidth] = React.useState(0);
 
-	function openInNewTab() {
-		if (!url) return;
-		window.open(url, "_blank", "noopener,noreferrer");
-	}
+	React.useEffect(() => {
+		const preview = previewRef.current;
+		if (!preview) return;
+		const observer = new ResizeObserver(([entry]) => {
+			setPreviewWidth(Math.floor(entry.contentRect.width));
+		});
+		observer.observe(preview);
+		return () => observer.disconnect();
+	}, []);
 
 	function download() {
-		if (!url) return;
 		const a = document.createElement("a");
 		a.href = url;
 		a.download = fileNameHint;
@@ -40,66 +38,33 @@ export const ResumeCard = ({
 	}
 
 	return (
-		 <Stack ref={resumeCardRef} className="resume-card" sx={{ width: '100%' }} >
-			<Accordion defaultExpanded={false}>
-				<AccordionSummary
-					expandIcon={<ExpandMore sx={{ color: 'white' }} />}>
-					<Stack className="resume-summary" direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
-						<Stack direction="row" spacing={1} alignItems="center">
-							<PictureAsPdfIcon />
-							<Typography variant="h6">Resume</Typography>
-						</Stack>
-					</Stack>
-				</AccordionSummary>
-
-				<Divider />
-
-				<AccordionDetails className="resume-details">
-					<	Box sx={{ flex: 1, minHeight: height, borderRadius: 2, overflow: "hidden", border: 1, borderColor: "divider" }}>
-						{url ? (
-							<Box sx={{ height: height, position: "relative", bgcolor: "background.default" }}>
-								<embed src={url} type="application/pdf" width="100%" height="100%" />
-								<Box sx={{ position: "absolute", bottom: 8, right: 8, display: "flex", gap: 1 }}>
-									<Tooltip title="Open full screen">
-										<IconButton color="primary" onClick={openInNewTab}>
-											<VisibilityIcon />
-										</IconButton>
-									</Tooltip>
-									<Tooltip title="Download">
-										<IconButton color="primary" onClick={download}>
-											<DownloadIcon />
-										</IconButton>
-									</Tooltip>
-								</Box>
-							</Box>
-						) : (
-							<EmptyState height={height} />
-						)}
-					</Box>
-				</AccordionDetails>
-			</Accordion>
-		</Stack >
+		<Stack ref={resumeCardRef} className="resume-card" spacing={2} sx={{ width: "100%" }}>
+			<Stack direction="row" alignItems="center" justifyContent="space-between">
+				<Stack direction="row" spacing={1} alignItems="center">
+					<PictureAsPdfIcon />
+					<Typography variant="h6">Resume</Typography>
+				</Stack>
+				<Stack direction="row">
+					<Tooltip title="Open PDF in new tab">
+						<IconButton component="a" href={url} target="_blank" rel="noopener noreferrer" aria-label="Open resume PDF in new tab">
+							<VisibilityIcon />
+						</IconButton>
+					</Tooltip>
+					<Tooltip title="Download PDF">
+						<IconButton onClick={download} aria-label="Download resume PDF">
+							<DownloadIcon />
+						</IconButton>
+					</Tooltip>
+				</Stack>
+			</Stack>
+			<Divider />
+			<Box ref={previewRef} sx={{ width: "100%", overflow: "hidden", bgcolor: "white" }}>
+				{previewWidth > 0 && (
+					<Document file={url} loading="Loading resume…" error="Could not load resume. Use the link above to open the PDF.">
+						<Page pageNumber={1} width={previewWidth} renderTextLayer={false} renderAnnotationLayer={false} />
+					</Document>
+				)}
+			</Box>
+		</Stack>
 	);
-}
-
-function EmptyState({ height = 720 }: { height?: number }) {
-	return (
-		<Box
-			sx={{
-				height,
-				display: "flex",
-				alignItems: "center",
-				justifyContent: "center",
-				flexDirection: "column",
-				gap: 1,
-				bgcolor: "background.paper",
-			}}
-		>
-			<PictureAsPdfIcon sx={{ fontSize: 48, opacity: 0.6 }} />
-			<Typography variant="subtitle1">Resume URL not set</Typography>
-			<Typography variant="body2" color="text.secondary">
-				Pass your PDF URL with the <code>url</code> prop to preview and download.
-			</Typography>
-		</Box>
-	);
-}
+};

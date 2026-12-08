@@ -133,6 +133,10 @@ try {
     });
     await verificationPage.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
     await verificationPage.waitForSelector("#root .employment-card", { timeout: 30_000 });
+    await verificationPage.waitForFunction(() => {
+      const canvas = document.querySelector("#root .resume-card canvas");
+      return canvas && canvas.width > 0 && canvas.height > 0;
+    }, { timeout: 30_000 });
     await new Promise((resolveDelay) => setTimeout(resolveDelay, 250));
 
     if (runtimeErrors.length > 0) {

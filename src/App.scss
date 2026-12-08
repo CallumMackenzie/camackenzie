@@ -187,15 +187,6 @@ body,
 	font-weight: 700;
 }
 
-.resume-summary {
-	width: 100%;
-	min-width: 0;
-}
-
-.resume-details.MuiAccordionDetails-root {
-	padding: 0.75rem;
-}
-
 .about-photo-column {
 	display: flex;
 	align-items: center;
@@ -561,19 +552,6 @@ body,
 		margin-left: 50%;
 		transform: translateX(-50%);
 		border-radius: 0;
-	}
-
-	.resume-card .MuiAccordionSummary-content {
-		min-width: 0;
-	}
-
-	.resume-summary {
-		flex-wrap: wrap;
-		gap: 0.6rem;
-	}
-
-	.resume-details.MuiAccordionDetails-root {
-		padding: 0.35rem;
 	}
 
 	.skills-card {
