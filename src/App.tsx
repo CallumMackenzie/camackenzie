@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { createTheme } from '@mui/material/styles';
 
@@ -11,8 +11,6 @@ import { AboutCard } from './AboutCard';
 import { Container, CssBaseline } from '@mui/material';
 import { TreeScrollBackground } from './TreeScrollBackground';
 import { BottomCard } from './BottomCard';
-import { ProjectsCard } from './ProjectsCard';
-import { SkillsCard } from './SkillsCard';
 import { EmploymentRole, Project } from './Experience';
 import { NavigationBar } from './NavigationBar';
 import { ExperienceCard } from './ExperienceCard';
@@ -126,33 +124,14 @@ const App = () => {
 
 	const titleCardRef = React.createRef<HTMLDivElement>();
 	const aboutCardRef = React.createRef<HTMLDivElement>();
-	const skillsCardRef = React.createRef<HTMLDivElement>();
 	const experienceCardRef = React.createRef<HTMLDivElement>();
-	const projectCardRef = React.createRef<HTMLDivElement>();
 	const resumeCardRef = React.createRef<HTMLDivElement>();
 
-	const projectRefs = React.useMemo<ProjectRefs>(() => {
-		const refs: ProjectRefs = new Map();
-		Project.All.forEach(project => refs.set(project, React.createRef<HTMLDivElement>()));
-		return refs;
-	}, []);
 	const employmentRoleRefs = React.useMemo<EmploymentRoleRefs>(() => {
 		const refs: EmploymentRoleRefs = new Map();
 		EmploymentRole.All.forEach(role => refs.set(role, React.createRef<HTMLDivElement>()));
 		return refs;
 	}, []);
-
-	// Scroll to based on URL hash
-	useEffect(() => {
-		setTimeout(() => {
-			const hash = window.location.hash;
-			const proj = Project.All.find(p => p.urlHash() === hash);
-			if (proj) {
-				const ref = projectRefs.get(proj);
-				ref?.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-			}
-		}, 600);
-	}, [projectRefs]);
 
 	return (<>
 		<ThemeProvider theme={theme}>
@@ -160,22 +139,15 @@ const App = () => {
 			<TreeScrollBackground />
 			<NavigationBar
 				aboutCardRef={aboutCardRef}
-				skillsCardRef={skillsCardRef}
 				experienceCardRef={experienceCardRef}
-				titleCardRef={titleCardRef}
-				projectCardRef={projectCardRef} />
+				titleCardRef={titleCardRef} />
 			<Container sx={{ pt: 4 }} maxWidth="md">
 				<TitleCard aboutCardRef={aboutCardRef} titleCardRef={titleCardRef} />
 				<AboutCard aboutCardRef={aboutCardRef} />
-				<SkillsCard
-					projectRefs={projectRefs}
-					employmentRoleRefs={employmentRoleRefs}
-					skillsCardRef={skillsCardRef} />
 				<ExperienceCard
 					experienceCardRef={experienceCardRef}
 					employmentRoleRefs={employmentRoleRefs}
 					resumeCardRef={resumeCardRef} />
-				<ProjectsCard projectRefs={projectRefs} projectCardRef={projectCardRef} />
 				<BottomCard />
 			</Container>
 		</ThemeProvider>

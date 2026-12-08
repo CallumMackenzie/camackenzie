@@ -78,10 +78,10 @@ try {
     window.__PRERENDERING__ = true;
   });
   await page.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
-  await page.waitForSelector("#root .projects-container", { timeout: 30_000 });
+  await page.waitForSelector("#root .employment-card", { timeout: 30_000 });
 
   const rootHtml = await page.$eval("#root", (root) => root.innerHTML);
-  if (!rootHtml.includes("Callum Mackenzie") || !rootHtml.includes("Projects")) {
+  if (!rootHtml.includes("Callum Mackenzie") || !rootHtml.includes("Experience")) {
     throw new Error("The rendered snapshot is missing expected portfolio content");
   }
 
@@ -132,7 +132,7 @@ try {
       if (message.type() === "error") runtimeErrors.push(message.text());
     });
     await verificationPage.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
-    await verificationPage.waitForSelector("#root .projects-container", { timeout: 30_000 });
+    await verificationPage.waitForSelector("#root .employment-card", { timeout: 30_000 });
     await new Promise((resolveDelay) => setTimeout(resolveDelay, 250));
 
     if (runtimeErrors.length > 0) {
