@@ -1,7 +1,6 @@
 import React from "react";
-import { Box, Divider, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import { Box, Divider, IconButton, Paper, Stack, Tooltip } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
-import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { Document, Page, pdfjs } from "react-pdf";
 
@@ -38,33 +37,35 @@ export const ResumeCard = ({
 	}
 
 	return (
-		<Stack ref={resumeCardRef} className="resume-card" spacing={2} sx={{ width: "100%" }}>
-			<Stack direction="row" alignItems="center" justifyContent="space-between">
-				<Stack direction="row" spacing={1} alignItems="center">
-					<PictureAsPdfIcon />
-					<Typography variant="h6">Resume</Typography>
+		<Paper ref={resumeCardRef} className="resume-card container py-3 px-3 my-5 text-center" elevation={4}>
+			<Stack spacing={2}>
+				<Stack alignItems="center" spacing={1}>
+					<h1>Resume</h1>
+					<Divider sx={{ width: "80%" }} />
 				</Stack>
-				<Stack direction="row">
-					<Tooltip title="Open PDF in new tab">
-						<IconButton component="a" href={url} target="_blank" rel="noopener noreferrer" aria-label="Open resume PDF in new tab">
-							<VisibilityIcon />
-						</IconButton>
-					</Tooltip>
-					<Tooltip title="Download PDF">
-						<IconButton onClick={download} aria-label="Download resume PDF">
-							<DownloadIcon />
-						</IconButton>
-					</Tooltip>
+				<Stack direction="row" alignItems="center" justifyContent="space-between">
+					<span className="resume-file-label">~/callum/CallumMackenzieResume.pdf</span>
+					<Stack direction="row">
+						<Tooltip title="Open PDF in new tab">
+							<IconButton component="a" href={url} target="_blank" rel="noopener noreferrer" aria-label="Open resume PDF in new tab">
+								<VisibilityIcon />
+							</IconButton>
+						</Tooltip>
+						<Tooltip title="Download PDF">
+							<IconButton onClick={download} aria-label="Download resume PDF">
+								<DownloadIcon />
+							</IconButton>
+						</Tooltip>
+					</Stack>
 				</Stack>
+				<Box ref={previewRef} sx={{ width: "100%", overflow: "hidden", bgcolor: "white" }}>
+					{previewWidth > 0 && (
+						<Document file={url} loading="Loading resume…" error="Could not load resume. Use the link above to open the PDF.">
+							<Page pageNumber={1} width={previewWidth} renderTextLayer={false} renderAnnotationLayer={false} />
+						</Document>
+					)}
+				</Box>
 			</Stack>
-			<Divider />
-			<Box ref={previewRef} sx={{ width: "100%", overflow: "hidden", bgcolor: "white" }}>
-				{previewWidth > 0 && (
-					<Document file={url} loading="Loading resume…" error="Could not load resume. Use the link above to open the PDF.">
-						<Page pageNumber={1} width={previewWidth} renderTextLayer={false} renderAnnotationLayer={false} />
-					</Document>
-				)}
-			</Box>
-		</Stack>
+		</Paper>
 	);
 };

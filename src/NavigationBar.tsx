@@ -1,11 +1,12 @@
 import { Menu } from "@mui/icons-material";
-import { AppBar, Avatar, Box, Button, Container, Divider, Drawer, IconButton, List, ListItem, ListItemButton, ListItemText, Toolbar, Typography } from "@mui/material";
+import { AppBar, Box, Button, Container, Divider, Drawer, IconButton, List, ListItem, ListItemButton, ListItemText, Toolbar, Typography } from "@mui/material";
 import React from "react";
 
 
 export const NavigationBar = (props: {
 	aboutCardRef: React.RefObject<HTMLDivElement>,
 	experienceCardRef: React.RefObject<HTMLDivElement>,
+	resumeCardRef: React.RefObject<HTMLDivElement>,
 	titleCardRef: React.RefObject<HTMLDivElement>,
 }) => {
 	const scrollToSmooth = (ref: React.RefObject<HTMLDivElement>) =>
@@ -17,9 +18,10 @@ export const NavigationBar = (props: {
 
 	const handleDrawerToggle = () => setMobileOpen((prevState) => !prevState);
 
-	const navItems = [{ name: "Home", onClick: () => scrollToSmooth(props.titleCardRef) },
-	{ name: "About", onClick: () => scrollToSmooth(props.aboutCardRef) },
-	{ name: "Experience", onClick: () => scrollToSmooth(props.experienceCardRef) },
+	const navItems = [{ name: "home", onClick: () => scrollToSmooth(props.titleCardRef) },
+	{ name: "about", onClick: () => scrollToSmooth(props.aboutCardRef) },
+	{ name: "experience", onClick: () => scrollToSmooth(props.experienceCardRef) },
+	{ name: "resume", onClick: () => scrollToSmooth(props.resumeCardRef) },
 	];
 
 	const drawer = (
@@ -40,7 +42,7 @@ export const NavigationBar = (props: {
 		</Box>
 	);
 	return (<>
-		<AppBar position='sticky' component={'nav'}>
+		<AppBar position='sticky' component={'nav'} className="terminal-nav">
 			<Container maxWidth='xl' sx={{
 				bgcolor: 'background.paper'
 			}}>
@@ -56,12 +58,11 @@ export const NavigationBar = (props: {
 					>
 						<Menu />
 					</IconButton>
-					<Avatar src="logo512.png" sx={{ mr: 2 }} />
-					<Typography variant="h6" sx={{ mr: 2 }}>
-						Callum Mackenzie
+					<Typography className="terminal-nav-brand" sx={{ mr: 2 }}>
+						<span className="terminal-nav-prompt">❯</span> ~/callum
 					</Typography>
 					<Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-						{navItems.map(x => (<Button onClick={x.onClick}>{x.name}</Button>))}
+						{navItems.map((x, index) => (<Button key={x.name} onClick={x.onClick}>{index + 1}:{x.name}</Button>))}
 					</Box>
 				</Toolbar>
 			</Container>

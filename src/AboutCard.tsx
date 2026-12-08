@@ -3,8 +3,6 @@ import React from "react";
 import { Divider, Paper } from "@mui/material";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { theme } from "./App";
-import { AboutRaceLane } from "./AboutRaceLane";
-import { isPrerendering } from "./prerender";
 
 export const AboutCard = (props: {
   aboutCardRef: React.RefObject<HTMLDivElement>;
@@ -24,12 +22,8 @@ export const AboutCard = (props: {
               (smallScreen ? "col-11" : "col-6") + " container text-center"
             }
           >
-            <h1 className="">About</h1>
-            <Divider
-              sx={{
-                background: "white",
-              }}
-            />
+            <h1>About</h1>
+            <Divider />
             <div
               className="text-start py-1"
               style={{
@@ -44,11 +38,7 @@ export const AboutCard = (props: {
               <b>Amazon</b> and an Embedded SWE Co-op at <b>General Dynamics</b>
               .
               <div className="py-2">
-                <Divider
-                  sx={{
-                    background: "white",
-                  }}
-                />
+                <Divider />
               </div>
               My interests and passions include:
             </div>
@@ -60,8 +50,8 @@ export const AboutCard = (props: {
             >
               <li>Embedded Systems</li>
               <li>Machine Learning & Statistics</li>
-              <li>Robotics & Biotechnology</li>
-              <li>Fitness & Nutrition</li>
+              <li>Quantitative Finance</li>
+              <li>Robotics & Biotech</li>
               <li>Backpacking & Traveling</li>
               <li>Motorsport</li>
               <li>Guitar</li>
@@ -73,20 +63,10 @@ export const AboutCard = (props: {
             }
           >
             <div className="about-photo-stage">
-              <AboutRaceLane />
               <img
                 className="about-photo img-fluid m-auto"
                 alt="Callum Mackenzie"
                 src="img/callum-mackenzie-motorbike.webp"
-                onLoad={(e) => {
-                  if (!isPrerendering()) e.currentTarget.style.animation = "";
-                }}
-                style={{
-                  borderRadius: "50%",
-                  animation: "image-preload 5s infinite",
-                  overflow: "hidden",
-                  minHeight: "100px",
-                }}
               />
             </div>
           </div>

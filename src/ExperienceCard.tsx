@@ -2,13 +2,11 @@ import React from "react";
 import { Avatar, Divider, Paper, Stack, Tooltip, Typography, useMediaQuery } from "@mui/material";
 import { theme } from "./App";
 import { EmploymentRole, skillImageSrc, skillInitials } from "./Experience";
-import { ResumeCard } from "./ResumeCard";
 import { BoldText } from "./BoldText";
 
 export const ExperienceCard = (props: {
   experienceCardRef: React.RefObject<HTMLDivElement>;
   employmentRoleRefs: Map<EmploymentRole, React.RefObject<HTMLDivElement>>;
-  resumeCardRef: React.RefObject<HTMLDivElement>;
 }) => {
   const smallScreen = useMediaQuery(theme.breakpoints.down("md"));
 
@@ -78,7 +76,6 @@ export const ExperienceCard = (props: {
             </div>
           ))}
         </Stack>
-        <ResumeCard resumeCardRef={props.resumeCardRef} />
       </Stack>
     </Paper>
   );

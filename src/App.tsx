@@ -9,11 +9,11 @@ import { ThemeProvider } from '@emotion/react';
 import { TitleCard } from './TitleCard';
 import { AboutCard } from './AboutCard';
 import { Container, CssBaseline } from '@mui/material';
-import { TreeScrollBackground } from './TreeScrollBackground';
 import { BottomCard } from './BottomCard';
 import { EmploymentRole, Project } from './Experience';
 import { NavigationBar } from './NavigationBar';
 import { ExperienceCard } from './ExperienceCard';
+import { ResumeCard } from './ResumeCard';
 import { isPrerendering, isPrerenderValidation } from './prerender';
 
 const firebaseConfig = {
@@ -35,55 +35,56 @@ if (!isPrerendering() && !isPrerenderValidation()) {
 export const theme = createTheme({
 	palette: {
 		primary: {
-			light: "#9fb7aa",
-			main: "#6f8f7a",
-			dark: "#22362d",
+			light: "#b4befe",
+			main: "#89b4fa",
+			dark: "#74c7ec",
 		},
 		secondary: {
-			main: "#d26a2e",
+			main: "#a6e3a1",
 		},
 		background: {
-			default: "#0f1110",
-			paper: "#1d2320"
+			default: "#11111b",
+			paper: "#1e1e2e"
 		},
 		text: {
-			primary: "#e8e1d4",
-			secondary: "#f5f1e8",
-			disabled: "#d39a72"
+			primary: "#cdd6f4",
+			secondary: "#a6adc8",
+			disabled: "#7f849c"
 		}
 	},
 	shape: {
-		borderRadius: 6,
+		borderRadius: 4,
 	},
 	components: {
 		MuiAppBar: {
 			styleOverrides: {
 				root: {
 					backgroundImage: "none",
-					backgroundColor: "#171b18",
-					borderBottom: "1px solid rgba(210, 106, 46, 0.45)",
-					boxShadow: "0 10px 28px rgba(0, 0, 0, 0.3)",
+					backgroundColor: "#181825",
+					borderBottom: "1px solid #45475a",
+					boxShadow: "none",
 				},
 			},
 		},
 		MuiPaper: {
 			styleOverrides: {
 				root: {
-					backgroundImage: "linear-gradient(145deg, rgba(37, 44, 40, 0.96), rgba(22, 27, 25, 0.96))",
-					border: "1px solid rgba(159, 183, 170, 0.22)",
-					boxShadow: "0 18px 42px rgba(0, 0, 0, 0.38)",
+					backgroundImage: "none",
+					backgroundColor: "#1e1e2e",
+					border: "1px solid #45475a",
+					boxShadow: "none",
 				},
 			},
 		},
 		MuiButton: {
 			styleOverrides: {
 				root: {
-					borderRadius: 4,
+					borderRadius: 2,
 					letterSpacing: 0,
-					fontWeight: 700,
-					color: "#e8e1d4",
+					fontWeight: 600,
+					color: "#cdd6f4",
 					"&:hover": {
-						backgroundColor: "rgba(210, 106, 46, 0.16)",
+						backgroundColor: "#313244",
 					},
 				},
 			},
@@ -91,9 +92,9 @@ export const theme = createTheme({
 		MuiIconButton: {
 			styleOverrides: {
 				root: {
-					color: "#e8e1d4",
+					color: "#89b4fa",
 					"&:hover": {
-						backgroundColor: "rgba(210, 106, 46, 0.16)",
+						backgroundColor: "#313244",
 					},
 				},
 			},
@@ -101,7 +102,7 @@ export const theme = createTheme({
 		MuiDivider: {
 			styleOverrides: {
 				root: {
-					borderColor: "rgba(159, 183, 170, 0.4)",
+					borderColor: "#45475a",
 				},
 			},
 		},
@@ -136,18 +137,18 @@ const App = () => {
 	return (<>
 		<ThemeProvider theme={theme}>
 			<CssBaseline enableColorScheme />
-			<TreeScrollBackground />
 			<NavigationBar
 				aboutCardRef={aboutCardRef}
 				experienceCardRef={experienceCardRef}
+				resumeCardRef={resumeCardRef}
 				titleCardRef={titleCardRef} />
 			<Container sx={{ pt: 4 }} maxWidth="md">
 				<TitleCard aboutCardRef={aboutCardRef} titleCardRef={titleCardRef} />
 				<AboutCard aboutCardRef={aboutCardRef} />
 				<ExperienceCard
 					experienceCardRef={experienceCardRef}
-					employmentRoleRefs={employmentRoleRefs}
-					resumeCardRef={resumeCardRef} />
+					employmentRoleRefs={employmentRoleRefs} />
+				<ResumeCard resumeCardRef={resumeCardRef} />
 				<BottomCard />
 			</Container>
 		</ThemeProvider>
