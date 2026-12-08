@@ -137,20 +137,20 @@ const App = () => {
 	return (<>
 		<ThemeProvider theme={theme}>
 			<CssBaseline enableColorScheme />
-			<NavigationBar
-				aboutCardRef={aboutCardRef}
-				experienceCardRef={experienceCardRef}
-				resumeCardRef={resumeCardRef}
-				titleCardRef={titleCardRef} />
-			<Container sx={{ pt: 4 }} maxWidth="md">
+			<NavigationBar />
+			<Container sx={{ pt: 4, pb: 10 }} maxWidth="md">
 				<TitleCard aboutCardRef={aboutCardRef} titleCardRef={titleCardRef} />
 				<AboutCard aboutCardRef={aboutCardRef} />
 				<ExperienceCard
 					experienceCardRef={experienceCardRef}
 					employmentRoleRefs={employmentRoleRefs} />
 				<ResumeCard resumeCardRef={resumeCardRef} />
-				<BottomCard />
 			</Container>
+			<BottomCard
+				titleCardRef={titleCardRef}
+				aboutCardRef={aboutCardRef}
+				experienceCardRef={experienceCardRef}
+				resumeCardRef={resumeCardRef} />
 		</ThemeProvider>
 	</>);
 }

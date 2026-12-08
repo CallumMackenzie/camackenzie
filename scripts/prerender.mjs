@@ -120,7 +120,7 @@ try {
   }
 
   let textLength = 0;
-  for (const clientViewport of [viewport, { width: 390, height: 844, deviceScaleFactor: 1 }]) {
+  for (const clientViewport of [viewport, { width: 390, height: 844, deviceScaleFactor: 1 }, { width: 320, height: 844, deviceScaleFactor: 1 }]) {
     const runtimeErrors = [];
     const verificationPage = await browser.newPage();
     await verificationPage.setViewport(clientViewport);
@@ -143,6 +143,19 @@ try {
       throw new Error(
         `Client takeover validation failed at ${clientViewport.width}px:\n${runtimeErrors.join("\n")}`,
       );
+    }
+
+    if (clientViewport.width < viewport.width) {
+      const mobileLayout = await verificationPage.evaluate(() => ({
+        noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
+        allPanesVisible: Array.from(document.querySelectorAll(".tmux-pane")).every((pane) => {
+          const rect = pane.getBoundingClientRect();
+          return rect.left >= 0 && rect.right <= window.innerWidth;
+        }),
+      }));
+      if (!mobileLayout.noHorizontalOverflow || !mobileLayout.allPanesVisible) {
+        throw new Error(`Mobile layout overflows or hides section panes at ${clientViewport.width}px`);
+      }
     }
 
     if (clientViewport.width === viewport.width) {
